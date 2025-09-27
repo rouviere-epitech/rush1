@@ -12,13 +12,13 @@ void my_putchar(char c);
 int relou(int x, int y)
 {
     for (int i = 0; i < x - 2; i++)
-        my_putchar('*');
+        my_putchar('B');
     return 0;
 }
 
 int clc(int x, int y)
 {
     for (int i = 0; i < y - 2; i++)
-        my_putchar('*');
+        my_putchar('B');
     return 0;
 }
