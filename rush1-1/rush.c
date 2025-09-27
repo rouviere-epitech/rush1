@@ -9,23 +9,15 @@
 #include <unistd.h>
 void my_putchar(char c);
 int main(void);
-int verif(int x, int y)
-{
-    if (x >= 0 && y >= 0)
-        return 1;
-    return 0;
-}
 
 int moins(int x, int y)
 {
+    int relou(int x, int y);
+    int clc(int x, int y);
     if (x > 1) {
-        for (int i = 0; i < x - 2; i++) {
-            my_putchar('-');
-        }
-    } 
-    else if (x == 1) {
-        for (int i = 0; i < y - 2; i++)
-            my_putchar('-');
+        relou(x, y);
+    } else if (x == 1) {
+        clc(x, y);
     }
     return 0;
 }
@@ -44,7 +36,7 @@ void temp(int x, int y)
         moins(x, y);
         my_putchar('o');
     }
-        my_putchar('\n');
+    my_putchar('\n');
     for (int m = 0; m < y - 2; m++) {
         my_putchar('|');
         if (x > 1) {
@@ -63,14 +55,15 @@ void zero(int x, int y)
         moins(x, y);
         my_putchar('o');
     }
-        my_putchar('\n');
+    my_putchar('\n');
 }
 
 void rush(int x, int y)
 {
-    char *err = "Invalide size\n";
-    if (verif(x, y) == 0){
-        write(2, err, 15);
+    char *err = "Invalid size\n";
+
+    if (x <= 0 || y <= 0){
+        write(2, err, 13);
         return;
     }
     temp(x, y);
