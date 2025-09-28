@@ -31,15 +31,15 @@ int space(int x)
 
 void temp(int x, int y)
 {
-    if (y == 1 || x == 1) 
+    if (y == 1 || x == 1)
         my_putchar('B');
-    if (y > 1 && x > 1)    
+    if (y > 1 && x > 1)
         my_putchar('A');
     if (x > 1) {
         moins(x, y);
-        if (y == 1 || x == 1) 
+        if (y == 1 || x == 1)
             my_putchar('B');
-        if (y > 1 || x == 1)    
+        if (y > 1 || x == 1)
             my_putchar('A');
     }
     my_putchar('\n');
@@ -55,11 +55,12 @@ void temp(int x, int y)
 
 void zero(int x, int y)
 {
-    if (y > 1)
-        if (x > 1) 
+    if (y > 1){
+        if (x > 1)
             my_putchar('C');
-        if (x == 1 && y > 1)    
-            my_putchar('B');   
+        if (x == 1 && y > 1)
+            my_putchar('B');
+    }
     if (x > 1 && y > 1) {
         moins(x, y);
         my_putchar('C');

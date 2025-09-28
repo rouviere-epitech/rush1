@@ -31,17 +31,23 @@ int space(int x)
 
 void temp(int x, int y)
 {
-    my_putchar('o');
+    if (y == 1 || x == 1)
+        my_putchar('B');
+    if (y > 1 && x > 1)
+        my_putchar('A');
     if (x > 1) {
         moins(x, y);
-        my_putchar('o');
+        if (y == 1 || x == 1)
+            my_putchar('B');
+        if (y > 1 || x == 1)
+            my_putchar('A');
     }
     my_putchar('\n');
     for (int m = 0; m < y - 2; m++) {
-        my_putchar('|');
+        my_putchar('B');
         if (x > 1) {
             space(x);
-            my_putchar('|');
+            my_putchar('B');
         }
         my_putchar('\n');
     }
@@ -49,11 +55,15 @@ void temp(int x, int y)
 
 void zero(int x, int y)
 {
-    if (y > 1)
-        my_putchar('o');
+    if (y > 1) {
+        if (x > 1)
+            my_putchar('C');
+        if (x == 1 && y > 1)
+            my_putchar('B');
+    }
     if (x > 1 && y > 1) {
         moins(x, y);
-        my_putchar('o');
+        my_putchar('C');
     }
     my_putchar('\n');
 }
