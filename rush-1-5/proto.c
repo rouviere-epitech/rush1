@@ -22,3 +22,18 @@ int clc(int x, int y)
         my_putchar('B');
     return 0;
 }
+
+int depasse(int x, int y)
+{
+    int space(int x, int y);
+    my_putchar('\n');
+    for (int m = 0; m < y - 2; m++) {
+        my_putchar('B');
+        if (x > 1) {
+            space(x, y);
+            my_putchar('B');
+        }
+        my_putchar('\n');
+    }
+    return 0;
+}

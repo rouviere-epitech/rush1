@@ -34,6 +34,7 @@ void temp(int x, int y)
 {
     int tempo = 1;
 
+    int depasse(int x, int y);
     if (y == 1 || x == 1)
         my_putchar('B');
     if (y > 1 && x > 1)
@@ -42,21 +43,14 @@ void temp(int x, int y)
         moins(x, y);
         if (y == 1 || x == 1)
             my_putchar('B');
-        if (y > 1 && x > 1 || tempo == 1)
+        if (y > 1 && x > 1 || tempo == 1) {
             my_putchar('C');
             tempo = 0;
+        }
         if (y > 1 || x > 1 || tempo == 3)
             my_putchar('A');
     }
-    my_putchar('\n');
-    for (int m = 0; m < y - 2; m++) {
-        my_putchar('B');
-        if (x > 1) {
-            space(x);
-            my_putchar('B');
-        }
-        my_putchar('\n');
-    }
+    depasse(x, y);
 }
 
 void zero(int x, int y)
