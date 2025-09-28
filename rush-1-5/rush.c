@@ -7,6 +7,7 @@
 */
 #include <stdio.h>
 #include <unistd.h>
+#include <stdbool.h>
 void my_putchar(char c);
 int main(void);
 
@@ -31,6 +32,8 @@ int space(int x)
 
 void temp(int x, int y)
 {
+    int tempo = 1;
+
     if (y == 1 || x == 1)
         my_putchar('B');
     if (y > 1 && x > 1)
@@ -39,7 +42,10 @@ void temp(int x, int y)
         moins(x, y);
         if (y == 1 || x == 1)
             my_putchar('B');
-        if (y > 1 || x == 1)
+        if (y > 1 && x > 1 || tempo == 1)
+            my_putchar('C');
+            tempo = 0;
+        if (y > 1 || x > 1 || tempo == 3)
             my_putchar('A');
     }
     my_putchar('\n');
